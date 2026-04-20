@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin:0;
+    overflow:hidden;
+    background: radial-gradient(circle, #ff758c, #ff2e63);
+    text-align:center;
+    font-family: Arial;
+    color:white;
+}
+
+/* TEXT */
+#text {
+    font-size:40px;
+    margin-top:40px;
+    text-shadow:0 0 20px white;
+}
+
+/* IMAGE */
+img {
+    width:260px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 0 40px white;
+    transition:0.5s;
+}
+img:hover {
+    transform:scale(1.1);
+}
+
+/* BUTTON */
+button {
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#ff2e63;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+/* HEARTS */
+.heart {
+    position:absolute;
+    font-size:18px;
+    animation: float 6s linear infinite;
+    color:white;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 id="text"></h1>
+
+<img src="photo.jpg">
+
+<br>
+
+<button onclick="startLove()">Touch ❤️</button>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* TYPING */
+let msg = "I LOVE YOU PREETHI PONDATI 💖";
+let i = 0;
+function typeEffect(){
+    if(i < msg.length){
+        document.getElementById("text").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(typeEffect, 70);
+    }
+}
+typeEffect();
+
+/* HEART TEXT FLOAT */
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️ I LOVE YOU PREETHI ❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*15+12)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* BUTTON CLICK */
+function startLove(){
+
+    document.getElementById("music").play();
+
+    // FIREWORKS
+    for(let i=0;i<60;i++){
+        let spark=document.createElement("div");
+        spark.innerHTML="✨";
+        spark.style.position="absolute";
+        spark.style.left=Math.random()*100+"vw";
+        spark.style.top=Math.random()*100+"vh";
+        spark.style.fontSize="22px";
+        document.body.appendChild(spark);
+
+        setTimeout(()=>spark.remove(),2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
